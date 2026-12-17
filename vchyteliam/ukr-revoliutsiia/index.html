@@ -121,7 +121,7 @@ const P={
 'П. Скоропадський':{img:'img/skoropadsky.jpg',facts:['обраний отаманом Вільного козацтва в Чигирині (жовтень 1917 р.)','29 квітня 1918 р. проголошений гетьманом']},
 'С. Єфремов':{facts:['заступник голови УЦР, лідер УПСФ','автор «Листа без конверта» до Ю. Коцюбинського']},
 'Є. Коновалець':{facts:['командир куреня січових стрільців, що придушив повстання на «Арсеналі»']},
-'П. Болбочан':{facts:['командир Запорізького корпусу, звільнив Крим у квітні 1918 р.']},
+'П. Болбочан':{facts:['очолив Кримську групу Армії УНР, що у квітні 1918 р. звільнила Крим']},
 'Н. Челебіджихан':{facts:['голова Курултаю й Директорії Кримської Народної Республіки']},
 'М. Муравйов':{facts:['командував більшовицькими військами, що захопили Київ у січні 1918 р.']},
 'О. Керенський':{facts:['очолив Тимчасовий уряд з липня 1917 р.']}};
@@ -147,7 +147,7 @@ const TABS=[['daty','Дати'],['diyachi','Діячі'],['portrety','Портр
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const pick=(arr,n,ex)=>shuf(arr.filter(x=>x!==ex)).slice(0,n);
+const pick=(arr,n,ex)=>shuf([...new Set(arr)].filter(x=>x!==ex)).slice(0,n);
 let tab='daty', mode='quiz', qs=[], i=0, score=0, wrong=[];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -163,7 +163,7 @@ function makeQ(kind){
   if(kind==='ponyattia'){const [t,d]=C[Math.random()*C.length|0];
     return Math.random()<.5?{k:kind,q:d,sub:'Яке це поняття?',a:t,o:shuf([t,...pick(C.map(x=>x[0]),3,t)])}
     :{k:kind,q:t,sub:'Обери правильне визначення',a:d,o:shuf([d,...pick(C.map(x=>x[1]),3,d)])};}
-  if(kind==='khronolohiia'){const ev=shuf(DATES.map((x,idx)=>[...x,idx])).slice(0,5);return{k:kind,ord:true,items:ev,q:'Розстав події в хронологічній послідовності',sub:'Натискай події від найранішої до найпізнішої'};}
+  if(kind==='khronolohiia'){const grp=i=>({3:'g',4:'g'})[i]??i;const ev=[],gs=new Set();for(const x of shuf(DATES.map((x,idx)=>[...x,idx]))){if(gs.has(grp(x[2])))continue;gs.add(grp(x[2]));ev.push(x);if(ev.length===5)break}return{k:kind,ord:true,items:ev,q:'Розстав події в хронологічній послідовності',sub:'Натискай події від найранішої до найпізнішої'};}
 }
 function round(kind){const ks=kind==='miks'?['daty','diyachi','portrety','ponyattia','khronolohiia']:[kind];const out=[],seen=new Set();let g=0;
   while(out.length<10&&g++<200){const q=makeQ(ks[out.length%ks.length]);const key=q.k+(q.q||'')+(q.img||'')+(q.items?q.items.map(e=>e[2]).join(','):'');if(seen.has(key))continue;seen.add(key);out.push(q)}return out}

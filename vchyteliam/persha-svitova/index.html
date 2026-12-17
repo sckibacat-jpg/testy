@@ -121,7 +121,7 @@ const P={
 'М. Галущинський':{facts:['голова Української бойової управи, що керувала легіоном УСС']},
 'І. Боберський':{facts:['«Сокіл-Батько»: закликав членів «Січей» і «Соколів» вступати до легіону УСС']},
 'Ю. Яворський':{facts:['очолив Карпато-руський визвольний комітет галицьких москвофілів']},
-'Є. Коновалець':{facts:['учасник боїв легіону УСС за гору Маківку']}};
+'Є. Коновалець':{facts:['воював у боях за гору Маківку (1915), потрапив у російський полон; згодом командир січових стрільців']}};
 
 const C=[
 ['Світова війна','збройний конфлікт, у який втягнута більшість провідних держав світу'],
@@ -143,7 +143,7 @@ const TABS=[['daty','Дати'],['diyachi','Діячі'],['portrety','Портр
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const pick=(arr,n,ex)=>shuf(arr.filter(x=>x!==ex)).slice(0,n);
+const pick=(arr,n,ex)=>shuf([...new Set(arr)].filter(x=>x!==ex)).slice(0,n);
 let tab='daty', mode='quiz', qs=[], i=0, score=0, wrong=[];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
