@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Тема 21: онлайн-тест</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFD84D,#1a2350);--card:light-dark(#FDFDFB,#0f1636);--ink:light-dark(#1B1F2A,#EEF1FA);--soft:light-dark(#4A5060,#B7C0DA);--blue:#2853C7;--blue2:light-dark(#E4ECFF,#22306a);--line:light-dark(#D5DDEE,#2c3970);--ok:#1E8E4F;--bad:#C8362E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,.ox{font-family:Oswald,Arial Narrow,sans-serif;text-transform:uppercase;line-height:1.05}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.sheet{background:var(--card);border-radius:28px;padding:22px clamp(16px,4vw,34px) 30px}
+.tag{display:inline-block;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:1px;text-transform:uppercase;background:var(--blue);color:#fff;padding:3px 10px;border-radius:6px}
+.tag.y{background:#FFD84D;color:#1B1F2A}
+h1{font-size:clamp(28px,5vw,44px);margin:8px 0 6px}
+.lead{color:var(--soft);margin:0 0 16px}
+.start{display:grid;gap:14px;max-width:520px}
+label.f{display:grid;gap:6px;font-weight:700}
+input[type=text]{border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:var(--card)}
+.vars{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;background:var(--blue);color:#fff;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:18px;padding:12px 22px;border-radius:12px;min-height:48px;cursor:pointer}
+.btn.y{background:#FFD84D;color:#1B1F2A}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.task{border:2px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;display:grid;gap:10px}
+.task.ok{border-color:var(--ok)}.task.bad{border-color:var(--bad)}
+.qh{display:flex;gap:10px;font-weight:800;font-size:17px}
+.qn{font-family:Oswald,sans-serif;background:#1B1F2A;color:#FFD84D;border-radius:6px;padding:0 9px;height:26px;line-height:26px;flex:none}
+:root[data-theme=dark] .qn{background:#FFD84D;color:#1B1F2A}
+.hint{font-size:14px;color:var(--soft);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.opt b{font-family:Oswald,sans-serif;color:var(--blue)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.mt ol,.mt ul{margin:0;padding-left:0;list-style:none;display:grid;gap:4px}
+.mt b{font-family:Oswald,sans-serif;color:var(--blue);margin-right:6px}
+.grid{overflow-x:auto}
+table{border-collapse:collapse}
+th{font-family:Oswald,sans-serif;padding:4px 10px}
+td{text-align:center;padding:2px 6px}
+td input{width:22px;height:22px;accent-color:var(--blue)}
+td.c{background:color-mix(in srgb,var(--ok) 25%,transparent);border-radius:6px}
+.seq{display:flex;flex-wrap:wrap;gap:8px}
+.seq button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:left}
+.seq button[disabled]{opacity:.45}
+.slots{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:44px}
+.slot{background:var(--blue2);border-radius:10px;padding:6px 10px;font-weight:700}
+.fb{font-weight:700;font-size:15px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.res{display:grid;gap:10px;justify-items:start;border:3px solid #1B1F2A;border-radius:18px;padding:18px;background:var(--blue2)}
+.res .big{font-family:Oswald,sans-serif;font-size:64px;line-height:1;color:var(--blue)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+footer{margin-top:16px;font-size:13px;color:var(--soft)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="sheet">
+<span class="tag">Тема 21</span> <span class="tag y">тест у форматі НМТ</span>
+<h1>Початок Української революції</h1>
+<p class="lead">14 завдань: одна правильна відповідь, відповідність, хронологія і «три з семи». Максимум — 25 балів.</p>
+<section id="start" class="start">
+  <label class="f">Прізвище та ім’я<input type="text" id="name" autocomplete="name" placeholder="Наприклад, Олена Коваль"></label>
+  <div class="hint">Обери варіант, який назвав учитель:</div>
+  <div class="vars"><button class="btn" data-v="1">Варіант 1</button><button class="btn" data-v="2">Варіант 2</button></div>
+</section>
+<section id="test" hidden></section>
+<footer>Відповіді перевіряються одразу на цій сторінці. Щоб учитель побачив результат, натисни «Скопіювати результат» і надішли його.</footer>
+</div></div>
+<script>
+const V={"1": [{"t": "s", "q": "Українську Центральну Раду створено в", "o": ["березні 1917 р.", "квітні 1917 р.", "червні 1917 р.", "листопаді 1917 р."], "a": 0}, {"t": "s", "q": "Головою Генерального секретаріату — першого українського уряду — був", "o": ["М. Грушевський", "В. Винниченко", "П. Болбочан", "С. Єфремов"], "a": 1}, {"t": "s", "q": "Який документ Української Центральної Ради проголосив автономію України в односторонньому порядку?", "o": ["І Універсал", "ІІ Універсал", "ІІІ Універсал", "IV Універсал"], "a": 0}, {"t": "s", "q": "За «Тимчасовою інструкцією» Тимчасового уряду влада Генерального секретаріату поширювалася на", "o": ["9 губерній", "5 губерній", "усі губернії з українським населенням", "лише Київську губернію"], "a": 1}, {"t": "s", "q": "Заступником голови Української Центральної Ради, лідером Української партії соціалістів-федералістів був", "o": ["П. Болбочан", "С. Єфремов", "Н. Челебіджихан", "В. Винниченко"], "a": 1}, {"t": "s", "q": "ІІІ Універсал Української Центральної Ради проголосив", "o": ["незалежність Української Народної Республіки", "автономію України без розриву з Росією", "Українську Народну Республіку у федеративному зв’язку з Росією", "Українську Державу на чолі з гетьманом"], "a": 2}, {"t": "s", "q": "Перший радянський уряд України — Народний секретаріат — було створено в", "o": ["Києві", "Харкові", "Москві", "Катеринославі"], "a": 1}, {"t": "s", "q": "Бій під Крутами відбувся в", "o": ["грудні 1917 р.", "січні 1918 р.", "березні 1918 р.", "квітні 1918 р."], "a": 1}, {"t": "s", "q": "За Брестським мирним договором УНР зобов’язалася", "o": ["розпустити власну армію", "постачати хліб і сировину країнам Четверного союзу", "передати Крим Османській імперії", "відмовитися від Холмщини та Підляшшя"], "a": 1}, {"t": "s", "q": "Конституція УНР, ухвалена Українською Центральною Радою, визначала форму правління як", "o": ["парламентську республіку", "гетьманат", "президентську республіку", "конституційну монархію"], "a": 0}, {"t": "m", "q": "Установіть відповідність між діячем і фактом його діяльності.", "l": ["М. Грушевський", "С. Єфремов", "П. Болбочан", "Н. Челебіджихан"], "r": ["голова Української Центральної Ради", "очолив Кримську групу Армії УНР, звільнив Крим", "заступник голови УЦР, лідер УПСФ", "голова Курултаю й Директорії Кримської Народної Республіки", "голова Генерального секретаріату"], "a": [0, 2, 1, 3]}, {"t": "m", "q": "Установіть відповідність між поняттям і його визначенням.", "l": ["Самостійники", "Генеральний Секретаріат", "Курултай", "Вільне козацтво"], "r": ["прихильники повної незалежності України", "національний з’їзд (парламент) кримських татар", "добровольчі військово-міліцейські формування для охорони порядку", "перший український уряд, виконавчий орган УЦР", "виборний орган, що мав визначити державний устрій країни"], "a": [0, 3, 1, 2]}, {"t": "q", "q": "Розташуйте події в хронологічній послідовності.", "o": ["проголошення ІІ Універсалу", "Всеукраїнський національний конгрес", "проголошення ІІІ Універсалу", "бій під Крутами"], "a": [1, 0, 2, 3]}, {"t": "3", "q": "Що було положеннями ІІІ Універсалу Української Центральної Ради?", "o": ["проголошення Української Народної Республіки", "скасування права власності на поміщицькі землі", "запровадження гривні як грошової одиниці", "запровадження 8-годинного робочого дня", "перейменування уряду на Раду народних міністрів", "проголошення незалежності УНР", "відмова від самочинного здійснення автономії"], "a": [0, 1, 3]}], "2": [{"t": "s", "q": "Всеукраїнський національний конгрес відбувся в", "o": ["березні 1917 р.", "квітні 1917 р.", "травні 1917 р.", "липні 1917 р."], "a": 1}, {"t": "s", "q": "Головою Української Центральної Ради обрали", "o": ["В. Винниченка", "С. Єфремова", "М. Грушевського", "П. Болбочана"], "a": 2}, {"t": "s", "q": "Що стало причиною проголошення І Універсалу Української Центральної Ради?", "o": ["більшовицький переворот у Петрограді", "відмова Тимчасового уряду визнати автономію України", "ультиматум Раднаркому до УЦР", "наступ більшовицьких військ на Київ"], "a": 1}, {"t": "s", "q": "ІІ Універсал став підсумком", "o": ["виступу полуботківців", "переговорів УЦР з міністрами Тимчасового уряду", "підписання Брестського миру", "І Всеукраїнського з’їзду рад у Харкові"], "a": 1}, {"t": "s", "q": "Безпосередньою причиною виступу самостійників (полуботківців) у липні 1917 р. стало", "o": ["оприлюднення ІІ Універсалу", "ухвалення ІІІ Універсалу", "ультиматум Раднаркому", "видання «Тимчасової інструкції»"], "a": 0}, {"t": "s", "q": "За ІІІ Універсалом до складу УНР НЕ увійшов (увійшла)", "o": ["Харківщина", "Херсонщина", "Таврія (без Криму)", "Крим"], "a": 3}, {"t": "s", "q": "Ультиматум Раднаркому до Української Центральної Ради (грудень 1917 р.) став приводом до", "o": ["першої війни радянської Росії проти УНР", "укладення Брестського мирного договору", "проголошення ІІІ Універсалу", "скликання Всеукраїнського національного конгресу"], "a": 0}, {"t": "s", "q": "IV Універсал Української Центральної Ради проголосив", "o": ["автономію України", "федеративний союз УНР з Росією", "незалежність Української Народної Республіки", "Українську Державу на чолі з гетьманом"], "a": 2}, {"t": "s", "q": "Кримську групу Армії УНР, що у квітні 1918 р. звільнила Крим від більшовиків, очолив", "o": ["П. Болбочан", "С. Єфремов", "В. Винниченко", "Н. Челебіджихан"], "a": 0}, {"t": "s", "q": "Державним гербом УНР Українська Центральна Рада затвердила", "o": ["тризуб", "архістратига Михаїла", "козака з мушкетом", "лева, що спинається на скелю"], "a": 0}, {"t": "m", "q": "Установіть відповідність між документом і його змістом.", "l": ["І Універсал", "ІІ Універсал", "ІІІ Універсал", "IV Універсал"], "r": ["проголошення УНР у федеративному зв’язку з Росією", "проголошення незалежності УНР", "проголошення автономії в односторонньому порядку", "відмова від самочинного здійснення автономії до Установчих зборів", "обмеження влади Генерального секретаріату п’ятьма губерніями"], "a": [2, 3, 0, 1]}, {"t": "m", "q": "Установіть відповідність між діячем і фактом його діяльності.", "l": ["В. Винниченко", "С. Єфремов", "П. Болбочан", "Н. Челебіджихан"], "r": ["голова Курултаю й Директорії Кримської Народної Республіки", "очолив Кримську групу Армії УНР", "голова Генерального секретаріату", "заступник голови УЦР, лідер УПСФ", "голова Української Центральної Ради"], "a": [2, 3, 1, 0]}, {"t": "q", "q": "Розташуйте події в хронологічній послідовності.", "o": ["підписання Брестського мирного договору", "проголошення І Універсалу", "утворення Української Центральної Ради", "проголошення ІІІ Універсалу"], "a": [2, 1, 3, 0]}, {"t": "3", "q": "Що передбачала «Тимчасова інструкція Генеральному секретаріатові»?", "o": ["склад Генерального секретаріату затверджує Тимчасовий уряд", "влада Генерального секретаріату поширюється на 5 губерній", "проголошення Української Народної Республіки", "вилучення секретарств військових і продовольчих справ", "створення Малої Ради", "запровадження гривні", "визнання незалежності України"], "a": [0, 1, 3]}]};
+{
+const L='АБВГД',$=s=>document.querySelector(s),T=$('#test');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let v='1',name='',seq={};
+function draw(){
+  const tasks=V[v];seq={};
+  T.innerHTML=`<p class="hint">Учень: <b>${esc(name||'без імені')}</b> · Варіант ${v}</p>`+tasks.map((t,i)=>{
+    const n=i+1;let body='';
+    if(t.t==='s')body=`<div class="opts">${t.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${n}" value="${j}"><b>${L[j]}</b><span>${esc(o)}</span></label>`).join('')}</div>`;
+    if(t.t==='m')body=`<div class="mt"><ol>${t.l.map((x,j)=>`<li><b>${j+1}</b>${esc(x)}</li>`).join('')}</ol><ul>${t.r.map((x,j)=>`<li><b>${L[j]}</b>${esc(x)}</li>`).join('')}</ul></div><div class="grid"><table><tr><th></th>${t.r.map((x,j)=>`<th>${L[j]}</th>`).join('')}</tr>${t.l.map((x,r)=>`<tr><th>${r+1}</th>${t.r.map((y,c)=>`<td><input type="radio" name="q${n}r${r}" value="${c}" aria-label="${r+1} — ${L[c]}"></td>`).join('')}</tr>`).join('')}</table></div>`;
+    if(t.t==='q'){seq[n]=[];body=`<div class="hint">Натискай події від найранішої до найпізнішої.</div><div class="seq" id="sq${n}">${t.o.map((o,j)=>`<button type="button" data-j="${j}"><b>${L[j]}</b> ${esc(o)}</button>`).join('')}</div><div class="slots" id="sl${n}"></div><button type="button" class="btn o" data-reset="${n}">Почати спочатку</button>`;}
+    if(t.t==='3')body=`<div class="hint">Обери рівно три відповіді.</div><div class="opts">${t.o.map((o,j)=>`<label class="opt"><input type="checkbox" name="q${n}" value="${j}"><b>${j+1}</b><span>${esc(o)}</span></label>`).join('')}</div>`;
+    return `<div class="task" id="t${n}"><div class="qh"><span class="qn">${n}</span><span>${esc(t.q)}</span></div>${body}<div class="fb" id="fb${n}"></div></div>`;
+  }).join('')+`<div class="actions"><button class="btn" id="finish">Завершити й перевірити</button></div><div id="result"></div>`;
+  tasks.forEach((t,i)=>{const n=i+1;if(t.t==='q'){
+    T.querySelectorAll(`#sq${n} button`).forEach(b=>b.onclick=()=>{if(seq[n].length>=4)return;b.disabled=true;seq[n].push(+b.dataset.j);$('#sl'+n).innerHTML=seq[n].map((j,k)=>`<span class="slot">${k+1}. ${L[j]}</span>`).join('')});
+    T.querySelector(`[data-reset="${n}"]`).onclick=()=>{seq[n]=[];$('#sl'+n).innerHTML='';T.querySelectorAll(`#sq${n} button`).forEach(b=>b.disabled=false)}}
+    if(t.t==='3')T.querySelectorAll(`input[name=q${n}]`).forEach(c=>c.onchange=()=>{const on=T.querySelectorAll(`input[name=q${n}]:checked`);if(on.length>3)c.checked=false});
+  });
+  $('#finish').onclick=check;
+}
+function check(){
+  const tasks=V[v];let total=0,max=0,lines=[];
+  tasks.forEach((t,i)=>{const n=i+1,box=$('#t'+n),fb=$('#fb'+n);let pts=0,mx=0,txt='';
+    if(t.t==='s'){mx=1;const c=T.querySelector(`input[name=q${n}]:checked`);const g=c?+c.value:-1;pts=g===t.a?1:0;
+      T.querySelectorAll(`input[name=q${n}]`).forEach(x=>{const l=x.closest('.opt');if(+x.value===t.a)l.classList.add('right');else if(x.checked)l.classList.add('wrong')});
+      txt=`${g<0?'—':L[g]} (правильно: ${L[t.a]})`;}
+    if(t.t==='m'){mx=4;const got=t.l.map((x,r)=>{const c=T.querySelector(`input[name=q${n}r${r}]:checked`);return c?+c.value:-1});
+      got.forEach((g,r)=>{if(g===t.a[r])pts++;T.querySelector(`input[name=q${n}r${r}][value="${t.a[r]}"]`).parentElement.classList.add('c')});
+      txt=got.map((g,r)=>`${r+1}–${g<0?'?':L[g]}`).join(', ')+` (правильно: ${t.a.map((a,r)=>`${r+1}–${L[a]}`).join(', ')})`;}
+    if(t.t==='q'){mx=4;const g=seq[n]||[];t.a.forEach((a,k)=>{if(g[k]===a)pts++});txt=(g.map(j=>L[j]).join('')||'—')+` (правильно: ${t.a.map(j=>L[j]).join('')})`;}
+    if(t.t==='3'){mx=3;const g=[...T.querySelectorAll(`input[name=q${n}]:checked`)].map(x=>+x.value);g.forEach(j=>{if(t.a.includes(j))pts++});
+      T.querySelectorAll(`input[name=q${n}]`).forEach(x=>{const l=x.closest('.opt');if(t.a.includes(+x.value))l.classList.add('right');else if(x.checked)l.classList.add('wrong')});
+      txt=(g.map(j=>j+1).join(', ')||'—')+` (правильно: ${t.a.map(j=>j+1).join(', ')})`;}
+    total+=pts;max+=mx;box.classList.add(pts===mx?'ok':'bad');fb.className='fb '+(pts===mx?'ok':'bad');fb.textContent=`${pts} з ${mx} б. · Твоя відповідь: ${txt}`;
+    lines.push(`${n}. ${pts}/${mx} — ${txt}`);
+    box.querySelectorAll('input,.seq button,[data-reset]').forEach(x=>x.disabled=true);
+  });
+  const sum=`Тема 21. Початок Української революції — тест\nУчень: ${name||'без імені'}\nВаріант ${v}\nРезультат: ${total} з ${max} балів\n\n`+lines.join('\n');
+  $('#finish').hidden=true;
+  $('#result').innerHTML=`<div class="res"><div class="ox">Результат</div><div class="big">${total}/${max}</div><div>${esc(name||'')} · Варіант ${v}</div><div class="actions"><button class="btn y" id="copy">Скопіювати результат</button><button class="btn o" id="again">Пройти ще раз</button></div><div class="hint" id="cp"></div></div>`;
+  $('#result').scrollIntoView({behavior:'smooth'});
+  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(sum);$('#cp').textContent='Скопійовано. Встав результат у повідомлення вчителеві.'}catch(e){$('#cp').textContent='Не вдалося скопіювати автоматично — зроби знімок екрана з результатом.'}};
+  $('#again').onclick=()=>{draw();scrollTo(0,0)};
+}
+function go(n){v=n;name=$('#name').value.trim();$('#start').hidden=true;T.hidden=false;draw()}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+const h=location.hash.slice(1);if(h==='variant-1'||h==='variant-2'){document.querySelectorAll('[data-v]').forEach(b=>{if('variant-'+b.dataset.v!==h)b.hidden=true})}
+}
+</script>
+</body>
+</html>
