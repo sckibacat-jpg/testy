@@ -6,7 +6,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Перша світова війна: тренажер</title>
-<meta name="claude:search" content="Інтерактивний тренажер до теми «Україна в роки Першої світової війни (1914–1918)» для підготовки до НМТ: дати, діячі, портрети, поняття, хронологія.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <style>
@@ -93,53 +92,22 @@ footer{margin-top:18px;font-size:13px;color:var(--soft)}
 
 <script>
 {
-const DATES=[
-['Створення Троїстого союзу','1882 р.'],
-['Утворення Антанти','1907 р.'],
-['Вбивство ерцгерцога Франца Фердинанда в Сараєві','28 червня 1914 р.'],
-['Початок Першої світової війни (Австро-Угорщина оголосила війну Сербії)','28 липня 1914 р.'],
-['Створення Головної української ради у Львові','1 серпня 1914 р.'],
-['Створення Союзу визволення України','4 серпня 1914 р.'],
-['Захоплення Львова російськими військами','3 вересня 1914 р.'],
-['Горлицький прорив','2 травня 1915 р.'],
-['Створення Загальної української ради у Відні','5 травня 1915 р.'],
-['Австро-німецькі війська повернули Львів','червень 1915 р.'],
-['Брусиловський прорив','червень 1916 р.'],
-['Бої легіону УСС на горі Лисоня','серпень–вересень 1916 р.'],
-['Бій легіону УСС біля с. Конюхи','липень 1917 р.'],
-['Завершення Першої світової війни','11 листопада 1918 р.']];
+const DATES=[["Створення Головної української ради", "серпень 1914 р."], ["Формування легіону Українських січових стрільців", "серпень 1914 р."], ["Створення Союзу визволення України", "серпень 1914 р."], ["Галицька битва", "1914 р."], ["Створення Загальної української ради", "1915 р."], ["Брусиловський прорив", "1916 р."]];
+const G=[["a"], ["a"], ["a"], ["a"], [], []];
+const cf=(i,j)=>i===j||G[i].some(t=>G[j].includes(t));
 
 const P={
-'К. Левицький':{img:'img/levytsky.jpg',facts:['голова Головної української ради (1914)','голова Загальної української ради (1915)','лідер галицьких націонал-демократів']},
+'К. Левицький':{img:'img/levytsky.jpg',facts:['голова Головної української ради (1914)','голова Загальної української ради (1915)']},
 'Д. Донцов':{img:'img/dontsov.jpg',facts:['перший голова Союзу визволення України','емігрант з Наддніпрянщини, згодом ідеолог українського націоналізму']},
-'А. Шептицький':{img:'img/sheptytsky.jpg',facts:['митрополит УГКЦ, якого 1914 р. російська влада вивезла до Росії']},
-'С. Петлюра':{img:'img/petliura.jpg',facts:['діяч УСДРП, «оборонець»: закликав підтримати Росію у війні']},
-'В. Винниченко':{img:'img/vynnychenko.jpg',facts:['діяч УСДРП, займав антивоєнну позицію: не підтримувати жодну з імперій']},
-'М. Грушевський':{img:'img/grushevsky.jpg',facts:['заарештований у Києві й засланий до Симбірська на початку війни']},
-'В. Вишиваний':{img:'img/vyshyvanyi.jpg',facts:['австрійський ерцгерцог Вільгельм Габсбург, полковник легіону УСС','«Червоний князь», поет і військовий діяч']},
-'Г. Бобринський':{facts:['Галицько-Буковинський генерал-губернатор (1914–1915)','проводив русифікацію окупованої Галичини']},
+'А. Жук':{facts:['один із засновників Союзу визволення України (1914)']},
 'М. Галущинський':{facts:['голова Української бойової управи, що керувала легіоном УСС']},
-'І. Боберський':{facts:['«Сокіл-Батько»: закликав членів «Січей» і «Соколів» вступати до легіону УСС']},
-'Ю. Яворський':{facts:['очолив Карпато-руський визвольний комітет галицьких москвофілів']},
-'Є. Коновалець':{facts:['воював у боях за гору Маківку (1915), потрапив у російський полон; згодом командир січових стрільців']}};
+'В. Вишиваний':{facts:['австрійський ерцгерцог Вільгельм Габсбург-Лотаринзький, полковник легіону УСС','«Червоний князь», поет і військовий діяч']}};
 
-const C=[
-['Світова війна','збройний конфлікт, у який втягнута більшість провідних держав світу'],
-['Мобілізація','переведення армії, економіки й населення держави на воєнний стан; призов до армії'],
-['Евакуація','вивезення населення, установ і майна з районів бойових дій'],
-['Галицько-Буковинське генерал-губернаторство','адміністративна одиниця, створена урядом Росії 1914 р. на окупованих землях Австро-Угорщини'],
-['Москвофіли','прихильники об’єднання Галичини з Російською імперією'],
-['Легіон УСС','перше українське військове формування в складі австро-угорської армії'],
-['Антанта','воєнно-політичний блок Росії, Британії та Франції'],
-['Троїстий союз','воєнно-політичний блок Німеччини, Австро-Угорщини та Італії'],
-['Четверний союз','блок Німеччини, Австро-Угорщини, Османської імперії та Болгарії'],
-['Головна українська рада','об’єднання галицьких партій, що закликало підтримати Австро-Угорщину'],
-['Союз визволення України','організація емігрантів з Наддніпрянщини, що прагнула незалежної України'],
-['Загальна українська рада','об’єднання ГУР і СВУ, створене 1915 р. у Відні'],
-['Русифікація','політика витіснення української мови й культури російською'],
-['«Оборонці»','частина УСДРП на чолі з С. Петлюрою, що закликала підтримати Росію у війні']];
+const PI=Object.fromEntries(Object.entries(P).filter(([k,v])=>v.img));
+const PT={"lbl": "Портрети", "alt": "Портрет", "q1": "Хто зображений на портреті?", "q2": "Знайди портрет цього діяча"};
+const C=[["Світова війна", "збройний конфлікт, у який втягнута більшість провідних держав світу"], ["Галицько-Буковинське генерал-губернаторство", "адміністративна одиниця, створена урядом Російської імперії 1914 р. на окупованих землях Австро-Угорщини"], ["Мобілізація", "переведення армії, економіки й населення держави на воєнний стан; призов до армії"], ["Евакуація", "вивезення населення, установ і майна з районів бойових дій"]];
 
-const TABS=[['daty','Дати'],['diyachi','Діячі'],['portrety','Портрети'],['ponyattia','Поняття'],['khronolohiia','Хронологія'],['miks','Мікс']];
+const TABS=[['daty','Дати'],['diyachi','Діячі'],['portrety',PT.lbl],['ponyattia','Поняття'],['khronolohiia','Хронологія'],['miks','Мікс']];
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -148,18 +116,18 @@ let tab='daty', mode='quiz', qs=[], i=0, score=0, wrong=[];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 function makeQ(kind){
-  if(kind==='daty'){const [e,d]=DATES[Math.random()*DATES.length|0];
-    return Math.random()<.5?{k:kind,q:e,sub:'Коли відбулася подія?',a:d,o:shuf([d,...pick(DATES.map(x=>x[1]),3,d)])}
-    :{k:kind,q:d,sub:'Яка подія відбулася цього дня?',a:e,o:shuf([e,...pick(DATES.map(x=>x[0]),3,e)])};}
+  if(kind==='daty'){let j=Math.random()*DATES.length|0,ok=[];for(let t=0;t<50;t++){j=Math.random()*DATES.length|0;ok=DATES.filter((x,k)=>!cf(j,k));if(ok.length>=2)break}const [e,d]=DATES[j];
+    return Math.random()<.5?{k:kind,q:e,sub:'Коли відбулася подія?',a:d,o:shuf([d,...pick(ok.map(x=>x[1]),3,d)])}
+    :{k:kind,q:d,sub:'Яка подія відбулася цього дня?',a:e,o:shuf([e,...pick(ok.map(x=>x[0]),3,e)])};}
   if(kind==='diyachi'){const names=Object.keys(P);const n=names[Math.random()*names.length|0];const f=P[n].facts[Math.random()*P[n].facts.length|0];
     return{k:kind,q:f,sub:'Про кого йдеться?',a:n,o:shuf([n,...pick(names,3,n)])};}
-  if(kind==='portrety'){const names=Object.keys(P).filter(n=>P[n].img);const n=names[Math.random()*names.length|0];
-    if(Math.random()<.5)return{k:kind,img:P[n].img,q:'Хто зображений на портреті?',a:n,o:shuf([n,...pick(names,3,n)])};
-    return{k:kind,q:n,sub:'Знайди портрет цього діяча',a:n,o:shuf([n,...pick(names,3,n)]),pics:true};}
+  if(kind==='portrety'){const names=Object.keys(PI);const n=names[Math.random()*names.length|0];
+    if(names.length<4||Math.random()<.5){const pool=names.length>=4?names:Object.keys(P);return{k:kind,img:PI[n].img,q:PT.q1,a:n,o:shuf([n,...pick(pool,3,n)])};}
+    return{k:kind,q:n,sub:PT.q2,a:n,o:shuf([n,...pick(names,3,n)]),pics:true};}
   if(kind==='ponyattia'){const [t,d]=C[Math.random()*C.length|0];
     return Math.random()<.5?{k:kind,q:d,sub:'Яке це поняття?',a:t,o:shuf([t,...pick(C.map(x=>x[0]),3,t)])}
     :{k:kind,q:t,sub:'Обери правильне визначення',a:d,o:shuf([d,...pick(C.map(x=>x[1]),3,d)])};}
-  if(kind==='khronolohiia'){const ev=shuf(DATES.map((x,idx)=>[...x,idx])).slice(0,5);return{k:kind,ord:true,items:ev,q:'Розстав події в хронологічній послідовності',sub:'Натискай події від найранішої до найпізнішої'};}
+  if(kind==='khronolohiia'){let ev=[];for(let t=0;t<30;t++){const cur=[];for(const x of shuf(DATES.map((x,idx)=>[...x,idx]))){if(cur.some(y=>cf(y[2],x[2])))continue;cur.push(x);if(cur.length===5)break}if(cur.length>ev.length)ev=cur}return{k:kind,ord:true,items:ev,q:'Розстав події в хронологічній послідовності',sub:'Натискай події від найранішої до найпізнішої'};}
 }
 function round(kind){const ks=kind==='miks'?['daty','diyachi','portrety','ponyattia','khronolohiia']:[kind];const out=[],seen=new Set();let g=0;
   while(out.length<10&&g++<200){const q=makeQ(ks[out.length%ks.length]);const key=q.k+(q.q||'')+(q.img||'')+(q.items?q.items.map(e=>e[2]).join(','):'');if(seen.has(key))continue;seen.add(key);out.push(q)}return out}
@@ -172,8 +140,8 @@ function show(){
     app.querySelectorAll('.order .opt').forEach(b=>b.onclick=()=>{if(b.classList.contains('done')||q.over)return;b.classList.add('done');q.got.push(+b.dataset.j);$('#slots').innerHTML=q.got.map((j,n)=>`<span class="slot"><i>${n+1}</i>${esc(q.items[j][0])}</span>`).join('');if(q.got.length===q.items.length)checkOrder(q)});
     $('#next').onclick=()=>{i++;show()};return}
   const pics=q.pics||q.k==='portrety'&&q.pics;
-  app.innerHTML=bar()+`<div class="q"><small>${esc(q.sub||'')}</small>${q.img?'':esc(q.q)}</div>${q.img?`<div><div class="q" style="margin-bottom:10px">${esc(q.q)}</div><img class="qimg" src="${q.img}" alt="Портрет діяча"></div>`:''}
-  <div class="opts${pics?' pics':''}">${q.o.map((o,j)=>`<button class="opt" data-v="${esc(o)}">${pics?`<img src="${P[o].img}" alt="Портрет ${j+1}"><span>Портрет ${j+1}</span>`:`<b>${'АБВГ'[j]}</b><span>${esc(o)}</span>`}</button>`).join('')}</div>
+  app.innerHTML=bar()+`<div class="q"><small>${esc(q.sub||'')}</small>${q.img?'':esc(q.q)}</div>${q.img?`<div><div class="q" style="margin-bottom:10px">${esc(q.q)}</div><img class="qimg" src="${q.img}" alt="${PT.alt}"></div>`:''}
+  <div class="opts${pics?' pics':''}">${q.o.map((o,j)=>`<button class="opt" data-v="${esc(o)}">${pics?`<img src="${PI[o].img}" alt="${PT.alt} ${j+1}"><span>${PT.alt} ${j+1}</span>`:`<b>${'АБВГ'[j]}</b><span>${esc(o)}</span>`}</button>`).join('')}</div>
   <div class="fb" id="fb"></div><div class="actions"><button class="btn" id="next" hidden>Далі</button></div>`;
   app.querySelectorAll('.opts .opt').forEach(b=>b.onclick=()=>answer(q,b));
   $('#next').onclick=()=>{i++;show()};
@@ -189,12 +157,12 @@ function checkOrder(q){q.over=true;const right=q.items.map((e,j)=>j).sort((a,b)=
 function finish(){const best=store.get('t20best')||{};if(!best[tab]||score>best[tab]){best[tab]=score;store.set('t20best',best)}showBest();
   app.innerHTML=`<div class="res"><div class="ox" style="font-size:22px">Результат</div><div class="big">${score}/${qs.length}</div>
   <div>${score===qs.length?'Чудово! Усе правильно.':score>=7?'Добре! Повтори помилки — і буде ідеально.':'Варто повторити тему в режимі «Вчити».'}</div>
-  ${wrong.length?`<div class="miss">${wrong.map(q=>`<div>${q.ord?'Хронологія: '+q.items.slice().sort((a,b)=>a[2]-b[2]).map(e=>esc(e[0])).join(' → '):esc(q.img?'Портрет':q.q)+' — <b>'+esc(q.a)+'</b>'}</div>`).join('')}</div>`:''}
+  ${wrong.length?`<div class="miss">${wrong.map(q=>`<div>${q.ord?'Хронологія: '+q.items.slice().sort((a,b)=>a[2]-b[2]).map(e=>esc(e[0])).join(' → '):esc(q.img?PT.alt:q.q)+' — <b>'+esc(q.a)+'</b>'}</div>`).join('')}</div>`:''}
   <div class="actions">${wrong.length?'<button class="btn y" id="redo">Пропрацювати помилки</button>':''}<button class="btn" id="again">Ще раз</button></div></div>`;
   if(wrong.length)$('#redo').onclick=()=>start(wrong.map(q=>({...q,over:false,got:[]})));$('#again').onclick=()=>start()}
 function study(){
   if(tab==='daty'||tab==='khronolohiia')app.innerHTML=`<div class="study">${DATES.map(([e,d])=>`<div class="card"><div class="h">${esc(d)}</div><div class="t">${esc(e)}</div></div>`).join('')}</div>`;
-  else if(tab==='diyachi'||tab==='portrety')app.innerHTML=`<div class="study">${Object.entries(P).filter(([n,p])=>tab==='diyachi'||p.img).map(([n,p])=>`<div class="card">${p.img?`<img src="${p.img}" alt="${esc(n)}">`:''}<div class="h">${esc(n)}</div><ul>${p.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  else if(tab==='diyachi'||tab==='portrety')app.innerHTML=`<div class="study">${(tab==='portrety'?Object.entries(PI):Object.entries(P)).map(([n,p])=>`<div class="card">${p.img?`<img src="${p.img}" alt="${esc(n)}">`:''}<div class="h">${esc(n)}</div><ul>${p.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`).join('')}</div>`;
   else if(tab==='ponyattia')app.innerHTML=`<div class="study">${C.map(([t,d])=>`<div class="card"><div class="h">${esc(t)}</div><div class="t">${esc(d)}</div></div>`).join('')}</div>`;
   else app.innerHTML=`<div class="study"><div class="card"><div class="h">Мікс</div><div class="t">У цьому режимі питання з усіх розділів. Щоб повторити матеріал, обери окремий розділ і режим «Вчити».</div></div></div>`;
 }
