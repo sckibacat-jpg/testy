@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Тема 22: тренажер</title>
-<meta name="claude:search" content="Інтерактивний тренажер до теми «Розгортання Української революції. Боротьба за відновлення державності (1918–1921)» для підготовки до НМТ: дати, діячі, портрети, поняття, хронологія.">
+<title>Перша світова війна: тренажер</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <style>
@@ -93,64 +92,25 @@ footer{margin-top:18px;font-size:13px;color:var(--soft)}
 
 <script>
 {
-const DATES=[
-['Гетьманський переворот, проголошення Української Держави','29 квітня 1918 р.'],
-['Перемир’я Української Держави з радянською Росією','12 червня 1918 р.'],
-['Відкриття університетів у Києві та Кам’янці-Подільському','жовтень 1918 р.'],
-['Створення Української Національної Ради у Львові','18 жовтня 1918 р.'],
-['Листопадовий зрив у Львові','1 листопада 1918 р.'],
-['Проголошення ЗУНР','13 листопада 1918 р.'],
-['Утворення Директорії УНР','13–14 листопада 1918 р.'],
-['Федеративна грамота П. Скоропадського','14 листопада 1918 р.'],
-['Бій під Мотовилівкою','18 листопада 1918 р.'],
-['Війська Директорії вступили до Києва, зречення гетьмана','14 грудня 1918 р.'],
-['Акт Злуки УНР і ЗУНР','22 січня 1919 р.'],
-['Трудовий конгрес','23–28 січня 1919 р.'],
-['Чортківська офензива УГА','7–28 червня 1919 р.'],
-['УГА відступила за Збруч','16–18 липня 1919 р.'],
-['«Київська катастрофа»','31 серпня 1919 р.'],
-['Перший Зимовий похід Армії УНР','6 грудня 1919 – 6 травня 1920 р.'],
-['Варшавська угода','квітень 1920 р.'],
-['Польсько-українські війська зайняли Київ','7 травня 1920 р.'],
-['Розгром П. Врангеля в Криму','листопад 1920 р.'],
-['Ризький мирний договір','18 березня 1921 р.'],
-['Другий Зимовий похід, трагедія під Базаром','листопад 1921 р.']];
+const DATES=[["Державний переворот, прихід до влади П. Скоропадського", "29 квітня 1918 р."], ["Листопадовий зрив у Львові", "1 листопада 1918 р."], ["Проголошення Західноукраїнської Народної Республіки", "13 листопада 1918 р."], ["Заснування Української академії наук", "листопад 1918 р."], ["Утворення Директорії", "14 листопада 1918 р."], ["Проголошення Акта злуки УНР та ЗУНР", "22 січня 1919 р."], ["Перший Зимовий похід армії УНР", "грудень 1919 – травень 1920 рр."], ["Варшавська угода", "квітень 1920 р."], ["Ризький мирний договір", "березень 1921 р."], ["Утворення Української автокефальної православної церкви", "1921 р."], ["Другий Зимовий похід армії УНР", "листопад 1921 р."]];
+const G=[[], ["n1"], ["n13"], ["n1", "n13", "n14"], ["n14"], [], ["w"], ["w"], ["r1"], ["r1", "r2"], ["r2"]];
+const cf=(i,j)=>i===j||G[i].some(t=>G[j].includes(t));
 
 const P={
 'П. Скоропадський':{img:'img/skoropadsky.jpg',facts:['гетьман Української Держави (29 квітня – 14 грудня 1918 р.)','проголосив Федеративну грамоту — федерацію з небільшовицькою Росією']},
-'В. Вернадський':{img:'img/vernadsky.jpg',facts:['перший президент Української академії наук (1918)']},
-'В. Винниченко':{img:'img/vynnychenko.jpg',facts:['перший голова Директорії УНР (1918–1919)']},
-'С. Петлюра':{img:'img/petliura.jpg',facts:['головний отаман військ УНР, з 1919 р. голова Директорії','уклав Варшавську угоду з Ю. Пілсудським (1920)']},
 'Є. Петрушевич':{img:'img/petrushevych.jpg',facts:['голова Української Національної Ради, президент ЗУНР']},
-'Д. Вітовський':{img:'img/vitovsky.jpg',facts:['сотник УСС, керівник Листопадового зриву у Львові']},
-'К. Левицький':{img:'img/levytsky.jpg',facts:['голова Державного секретаріату — першого уряду ЗУНР']},
+'С. Петлюра':{img:'img/petliura.jpg',facts:['головний отаман військ УНР, з 1919 р. голова Директорії','уклав Варшавську угоду з Польщею (1920)']},
 'Н. Махно':{img:'img/makhno.jpg',facts:['лідер анархістів з Гуляйполя, командувач Революційної повстанської армії України']},
-'М. Омелянович-Павленко':{img:'img/omelianovych.jpg',facts:['командувач Армії УНР у Першому Зимовому поході']},
-'Ю. Тютюнник':{img:'img/tiutiunnyk.jpg',facts:['керівник Другого Зимового походу Армії УНР (1921)']},
-'В. Липківський':{img:'img/lypkivsky.jpg',facts:['митрополит Української автокефальної православної церкви (1921)']},
-'Ф. Лизогуб':{facts:['голова Ради Міністрів Української Держави']},
-'А. Денікін':{facts:['командувач білогвардійської Добровольчої армії, гасло «єдиної і неподільної Росії»']},
-'Х. Раковський':{facts:['голова Ради Народних Комісарів УСРР']},
+'В. Вернадський':{img:'img/vernadsky.jpg',facts:['перший президент Української академії наук (1918)']},
+'Д. Вітовський':{facts:['сотник УСС, керівник Листопадового зриву у Львові']},
+'В. Липківський':{facts:['митрополит Української автокефальної православної церкви (1921)']},
 'Г. Нарбут':{facts:['графік, автор українських державних знаків, грошей і марок']}};
 
-const C=[
-['Гетьманат','форма державного правління в Українській Державі П. Скоропадського'],
-['Директорія','тимчасовий орган влади УНР, створений для керівництва повстанням проти гетьмана'],
-['Трудовий конгрес','представницький орган, що в січні 1919 р. легітимізував владу Директорії'],
-['Отаманщина','засилля напівбандитських збройних формувань за відсутності реальної державної влади'],
-['ЗУНР','українська держава на землях Галичини, Буковини й Закарпаття, проголошена 13 листопада 1918 р.'],
-['Листопадовий зрив','повстання у Львові 1 листопада 1918 р., коли українці взяли владу'],
-['УГА','Українська Галицька Армія — армія ЗУНР'],
-['Соборність','єдність усіх українських земель в одній державі'],
-['Акт Злуки','об’єднання УНР і ЗУНР, проголошене 22 січня 1919 р.'],
-['Інтервенція','насильницьке втручання однієї чи кількох держав у справи іншої держави'],
-['«Воєнний комунізм»','політика більшовиків: продрозкладка, націоналізація, заборона вільної торгівлі, трудова повинність'],
-['Продрозкладка','примусове вилучення в селян «надлишків» хліба та іншого продовольства'],
-['«Трикутник смерті»','оточення українських армій більшовиками, денікінцями й поляками восени 1919 р.'],
-['Зимовий похід','рейд Армії УНР тилами ворога'],
-['Автокефалія','незалежність, самоврядність церкви']];
+const PI=Object.fromEntries(Object.entries(P).filter(([k,v])=>v.img));
+const PT={"lbl": "Портрети", "alt": "Портрет", "q1": "Хто зображений на портреті?", "q2": "Знайди портрет цього діяча"};
+const C=[["Директорія", "тимчасовий орган влади УНР, створений для керівництва повстанням проти гетьмана"], ["Соборність", "єдність усіх українських земель в одній державі"], ["Отаманщина", "засилля напівбандитських збройних формувань за відсутності реальної державної влади"], ["Воєнний комунізм", "політика більшовиків: продрозкладка, націоналізація, заборона вільної торгівлі, трудова повинність"], ["Червоний терор", "масові репресії більшовиків щодо всіх, хто не підтримував їхню владу"], ["Інтервенція", "насильницьке втручання однієї чи кількох держав у справи іншої держави"], ["Чортківська офензива", "наступ Української Галицької Армії в червні 1919 р. проти польських військ"], ["Київська катастрофа", "втрата українськими військами Києва 1919 р., коли до міста вступили денікінці"], ["Автокефальна церква", "незалежна, самоврядна церква, що не підпорядковується іншому церковному центру"]];
 
-const TABS=[['daty','Дати'],['diyachi','Діячі'],['portrety','Портрети'],['ponyattia','Поняття'],['khronolohiia','Хронологія'],['miks','Мікс']];
+const TABS=[['daty','Дати'],['diyachi','Діячі'],['portrety',PT.lbl],['ponyattia','Поняття'],['khronolohiia','Хронологія'],['miks','Мікс']];
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -159,18 +119,18 @@ let tab='daty', mode='quiz', qs=[], i=0, score=0, wrong=[];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 function makeQ(kind){
-  if(kind==='daty'){const [e,d]=DATES[Math.random()*DATES.length|0];
-    return Math.random()<.5?{k:kind,q:e,sub:'Коли відбулася подія?',a:d,o:shuf([d,...pick(DATES.map(x=>x[1]),3,d)])}
-    :{k:kind,q:d,sub:'Яка подія відбулася цього дня?',a:e,o:shuf([e,...pick(DATES.map(x=>x[0]),3,e)])};}
+  if(kind==='daty'){let j=Math.random()*DATES.length|0,ok=[];for(let t=0;t<50;t++){j=Math.random()*DATES.length|0;ok=DATES.filter((x,k)=>!cf(j,k));if(ok.length>=2)break}const [e,d]=DATES[j];
+    return Math.random()<.5?{k:kind,q:e,sub:'Коли відбулася подія?',a:d,o:shuf([d,...pick(ok.map(x=>x[1]),3,d)])}
+    :{k:kind,q:d,sub:'Яка подія відбулася цього дня?',a:e,o:shuf([e,...pick(ok.map(x=>x[0]),3,e)])};}
   if(kind==='diyachi'){const names=Object.keys(P);const n=names[Math.random()*names.length|0];const f=P[n].facts[Math.random()*P[n].facts.length|0];
     return{k:kind,q:f,sub:'Про кого йдеться?',a:n,o:shuf([n,...pick(names,3,n)])};}
-  if(kind==='portrety'){const names=Object.keys(P).filter(n=>P[n].img);const n=names[Math.random()*names.length|0];
-    if(Math.random()<.5)return{k:kind,img:P[n].img,q:'Хто зображений на портреті?',a:n,o:shuf([n,...pick(names,3,n)])};
-    return{k:kind,q:n,sub:'Знайди портрет цього діяча',a:n,o:shuf([n,...pick(names,3,n)]),pics:true};}
+  if(kind==='portrety'){const names=Object.keys(PI);const n=names[Math.random()*names.length|0];
+    if(names.length<4||Math.random()<.5){const pool=names.length>=4?names:Object.keys(P);return{k:kind,img:PI[n].img,q:PT.q1,a:n,o:shuf([n,...pick(pool,3,n)])};}
+    return{k:kind,q:n,sub:PT.q2,a:n,o:shuf([n,...pick(names,3,n)]),pics:true};}
   if(kind==='ponyattia'){const [t,d]=C[Math.random()*C.length|0];
     return Math.random()<.5?{k:kind,q:d,sub:'Яке це поняття?',a:t,o:shuf([t,...pick(C.map(x=>x[0]),3,t)])}
     :{k:kind,q:t,sub:'Обери правильне визначення',a:d,o:shuf([d,...pick(C.map(x=>x[1]),3,d)])};}
-  if(kind==='khronolohiia'){const grp=i=>({2:'o',3:'o',5:'n',6:'n',7:'n',15:'w',16:'w'})[i]??i;const ev=[],gs=new Set();for(const x of shuf(DATES.map((x,idx)=>[...x,idx]))){if(gs.has(grp(x[2])))continue;gs.add(grp(x[2]));ev.push(x);if(ev.length===5)break}return{k:kind,ord:true,items:ev,q:'Розстав події в хронологічній послідовності',sub:'Натискай події від найранішої до найпізнішої'};}
+  if(kind==='khronolohiia'){let ev=[];for(let t=0;t<30;t++){const cur=[];for(const x of shuf(DATES.map((x,idx)=>[...x,idx]))){if(cur.some(y=>cf(y[2],x[2])))continue;cur.push(x);if(cur.length===5)break}if(cur.length>ev.length)ev=cur}return{k:kind,ord:true,items:ev,q:'Розстав події в хронологічній послідовності',sub:'Натискай події від найранішої до найпізнішої'};}
 }
 function round(kind){const ks=kind==='miks'?['daty','diyachi','portrety','ponyattia','khronolohiia']:[kind];const out=[],seen=new Set();let g=0;
   while(out.length<10&&g++<200){const q=makeQ(ks[out.length%ks.length]);const key=q.k+(q.q||'')+(q.img||'')+(q.items?q.items.map(e=>e[2]).join(','):'');if(seen.has(key))continue;seen.add(key);out.push(q)}return out}
@@ -183,8 +143,8 @@ function show(){
     app.querySelectorAll('.order .opt').forEach(b=>b.onclick=()=>{if(b.classList.contains('done')||q.over)return;b.classList.add('done');q.got.push(+b.dataset.j);$('#slots').innerHTML=q.got.map((j,n)=>`<span class="slot"><i>${n+1}</i>${esc(q.items[j][0])}</span>`).join('');if(q.got.length===q.items.length)checkOrder(q)});
     $('#next').onclick=()=>{i++;show()};return}
   const pics=q.pics||q.k==='portrety'&&q.pics;
-  app.innerHTML=bar()+`<div class="q"><small>${esc(q.sub||'')}</small>${q.img?'':esc(q.q)}</div>${q.img?`<div><div class="q" style="margin-bottom:10px">${esc(q.q)}</div><img class="qimg" src="${q.img}" alt="Портрет діяча"></div>`:''}
-  <div class="opts${pics?' pics':''}">${q.o.map((o,j)=>`<button class="opt" data-v="${esc(o)}">${pics?`<img src="${P[o].img}" alt="Портрет ${j+1}"><span>Портрет ${j+1}</span>`:`<b>${'АБВГ'[j]}</b><span>${esc(o)}</span>`}</button>`).join('')}</div>
+  app.innerHTML=bar()+`<div class="q"><small>${esc(q.sub||'')}</small>${q.img?'':esc(q.q)}</div>${q.img?`<div><div class="q" style="margin-bottom:10px">${esc(q.q)}</div><img class="qimg" src="${q.img}" alt="${PT.alt}"></div>`:''}
+  <div class="opts${pics?' pics':''}">${q.o.map((o,j)=>`<button class="opt" data-v="${esc(o)}">${pics?`<img src="${PI[o].img}" alt="${PT.alt} ${j+1}"><span>${PT.alt} ${j+1}</span>`:`<b>${'АБВГ'[j]}</b><span>${esc(o)}</span>`}</button>`).join('')}</div>
   <div class="fb" id="fb"></div><div class="actions"><button class="btn" id="next" hidden>Далі</button></div>`;
   app.querySelectorAll('.opts .opt').forEach(b=>b.onclick=()=>answer(q,b));
   $('#next').onclick=()=>{i++;show()};
@@ -200,12 +160,12 @@ function checkOrder(q){q.over=true;const right=q.items.map((e,j)=>j).sort((a,b)=
 function finish(){const best=store.get('t22best')||{};if(!best[tab]||score>best[tab]){best[tab]=score;store.set('t22best',best)}showBest();
   app.innerHTML=`<div class="res"><div class="ox" style="font-size:22px">Результат</div><div class="big">${score}/${qs.length}</div>
   <div>${score===qs.length?'Чудово! Усе правильно.':score>=7?'Добре! Повтори помилки — і буде ідеально.':'Варто повторити тему в режимі «Вчити».'}</div>
-  ${wrong.length?`<div class="miss">${wrong.map(q=>`<div>${q.ord?'Хронологія: '+q.items.slice().sort((a,b)=>a[2]-b[2]).map(e=>esc(e[0])).join(' → '):esc(q.img?'Портрет':q.q)+' — <b>'+esc(q.a)+'</b>'}</div>`).join('')}</div>`:''}
+  ${wrong.length?`<div class="miss">${wrong.map(q=>`<div>${q.ord?'Хронологія: '+q.items.slice().sort((a,b)=>a[2]-b[2]).map(e=>esc(e[0])).join(' → '):esc(q.img?PT.alt:q.q)+' — <b>'+esc(q.a)+'</b>'}</div>`).join('')}</div>`:''}
   <div class="actions">${wrong.length?'<button class="btn y" id="redo">Пропрацювати помилки</button>':''}<button class="btn" id="again">Ще раз</button></div></div>`;
   if(wrong.length)$('#redo').onclick=()=>start(wrong.map(q=>({...q,over:false,got:[]})));$('#again').onclick=()=>start()}
 function study(){
   if(tab==='daty'||tab==='khronolohiia')app.innerHTML=`<div class="study">${DATES.map(([e,d])=>`<div class="card"><div class="h">${esc(d)}</div><div class="t">${esc(e)}</div></div>`).join('')}</div>`;
-  else if(tab==='diyachi'||tab==='portrety')app.innerHTML=`<div class="study">${Object.entries(P).filter(([n,p])=>tab==='diyachi'||p.img).map(([n,p])=>`<div class="card">${p.img?`<img src="${p.img}" alt="${esc(n)}">`:''}<div class="h">${esc(n)}</div><ul>${p.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  else if(tab==='diyachi'||tab==='portrety')app.innerHTML=`<div class="study">${(tab==='portrety'?Object.entries(PI):Object.entries(P)).map(([n,p])=>`<div class="card">${p.img?`<img src="${p.img}" alt="${esc(n)}">`:''}<div class="h">${esc(n)}</div><ul>${p.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`).join('')}</div>`;
   else if(tab==='ponyattia')app.innerHTML=`<div class="study">${C.map(([t,d])=>`<div class="card"><div class="h">${esc(t)}</div><div class="t">${esc(d)}</div></div>`).join('')}</div>`;
   else app.innerHTML=`<div class="study"><div class="card"><div class="h">Мікс</div><div class="t">У цьому режимі питання з усіх розділів. Щоб повторити матеріал, обери окремий розділ і режим «Вчити».</div></div></div>`;
 }
